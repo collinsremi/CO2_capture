@@ -1,0 +1,7 @@
+Model,Target,R2,RMSE,MAE,MAPE(%)
+ANN,CO2_Capture_Efficiency_%,-21.9487,61.9834,60.6479,81.59
+ANN,Reboiler_Duty_MJ_kgCO2,-2.6032,0.5441,0.46,12.29
+Random Forest,CO2_Capture_Efficiency_%,0.8909,4.2737,3.4331,5.04
+Random Forest,Reboiler_Duty_MJ_kgCO2,0.885,0.0972,0.0793,2.1
+Gradient Boosting,CO2_Capture_Efficiency_%,0.9209,3.6398,2.9541,4.26
+Gradient Boosting,Reboiler_Duty_MJ_kgCO2,0.8655,0.1051,0.0847,2.24
