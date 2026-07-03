@@ -52,10 +52,31 @@ st.markdown(
         .stButton>button {
             border-radius: 10px;
         }
+        .stMetric,
+        .stMetricValue,
+        .stMetricDelta,
+        .stDataFrame,
+        .stDataFrame td,
+        .stDataFrame th,
+        .stMarkdown,
+        .stText,
+        .stAlert,
+        .streamlit-expanderHeader,
+        .stTextArea textarea,
+        .block-container *,
+        .stMetric *,
+        .stDataFrame *,
+        .stAlert *,
+        .stMarkdown *,
+        .stText *,
+        .streamlit-expanderHeader * {
+            color: #0D2D52 !important;
+        }
     </style>
     """,
     unsafe_allow_html=True,
 )
+
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 MODEL_PATH = os.path.join(BASE_DIR, "best_model.pkl")
