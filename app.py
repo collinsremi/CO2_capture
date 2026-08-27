@@ -1,4 +1,4 @@
-﻿import json
+import json
 import os
 import re
 
@@ -254,7 +254,7 @@ with st.sidebar:
         uploaded_df = load_uploaded_input(uploaded_file)
         if uploaded_df is not None:
             st.success(f"Loaded {len(uploaded_df)} record(s).")
-            st.dataframe(uploaded_df.head(8), use_container_width=True, hide_index=True)
+            st.dataframe(uploaded_df.head(8), width="stretch", hide_index=True)
         else:
             st.error("The file could not be parsed. Please check the format and column names.")
 
@@ -353,7 +353,7 @@ with tab1:
             })
 
         results_df = pd.DataFrame(records)
-        st.dataframe(results_df, use_container_width=True, hide_index=True)
+        st.dataframe(results_df, width="stretch", hide_index=True)
 
         if len(records) == 1:
             eta = results_df.iloc[0]["CO₂ Capture Efficiency (%)"]
@@ -377,7 +377,7 @@ with tab1:
                         input_df.iloc[0]["mea_conc"],
                         input_df.iloc[0]["lg_ratio"],
                     ]}),
-                    use_container_width=True,
+                    width="stretch",
                     hide_index=True,
                 )
             with right:
@@ -408,19 +408,19 @@ with tab2:
     st.markdown('<div class="section-header">Model performance</div>', unsafe_allow_html=True)
     if os.path.exists(RESULTS_PATH):
         performance_df = pd.read_csv(RESULTS_PATH)
-        st.dataframe(performance_df, use_container_width=True)
+        st.dataframe(performance_df, width="stretch")
     else:
         st.warning("Performance results not found. Run train_models.py to generate them.")
 
     if os.path.exists(MODEL_PLOT_PATH):
-        st.image(MODEL_PLOT_PATH, caption="Model comparison metrics", use_column_width=True)
+        st.image(MODEL_PLOT_PATH, caption="Model comparison metrics", width="stretch")
     if os.path.exists(PARITY_PLOT_PATH):
-        st.image(PARITY_PLOT_PATH, caption="Actual vs predicted parity plots", use_column_width=True)
+        st.image(PARITY_PLOT_PATH, caption="Actual vs predicted parity plots", width="stretch")
 
 with tab3:
     st.markdown('<div class="section-header">Feature importance</div>', unsafe_allow_html=True)
     if os.path.exists(SHAP_PATH):
-        st.image(SHAP_PATH, caption="SHAP feature importance", use_column_width=True)
+        st.image(SHAP_PATH, caption="SHAP feature importance", width="stretch")
     else:
         st.warning("SHAP results are not available. Run train_models.py to generate them.")
 
@@ -436,12 +436,12 @@ with tab4:
     st.markdown('<div class="section-header">Optimisation</div>', unsafe_allow_html=True)
     if os.path.exists(OPT_PATH):
         opt_df = pd.read_csv(OPT_PATH)
-        st.dataframe(opt_df, use_container_width=True)
+        st.dataframe(opt_df, width="stretch")
     else:
         st.warning("Optimisation results not found. Run train_models.py first.")
 
     if os.path.exists(GA_PATH):
-        st.image(GA_PATH, caption="Genetic algorithm convergence", use_column_width=True)
+        st.image(GA_PATH, caption="Genetic algorithm convergence", width="stretch")
     else:
         st.info("GA convergence chart is unavailable until the training script is run.")
 
